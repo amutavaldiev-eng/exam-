@@ -9,20 +9,28 @@ from rest_framework.views import APIView
 from accaunts.serilaizer import *
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated,AllowAny
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from django.contrib.auth.decorators import login_required
 from rest_framework_simplejwt.tokens import RefreshToken
 
 
+class ProfileAPI(generics.RetrieveUpdateAPIView):
+    serializer_class = ProfileSerializer
+    permission_classes = [IsAuthenticated]
+    def get_object(self):
+        return self.request.user
+
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = RegisterSerializer
+    permission_classes = [AllowAny]
     
 
 
 
 class LoginAPIview(APIView):
+    permission_classes = [AllowAny]
     def post(self, request):
         username = request.data.get('username')
         password = request.data.get('password')
@@ -41,17 +49,16 @@ class LoginAPIview(APIView):
             
     
 class RefreshTokenAPIView(APIView):
+    permission_classes = [AllowAny]
     def post(self, request):
         serializer = TokenRefreshSerializer(data=request.data)
         try:
-            serializer.is_valid(raise_exeption=True)
-            return Response(serializer.data,status=status.HTTP_200_OK)
+            serializer.is_valid(raise_exception=True)
+            return Response(serializer.validated_data,status=status.HTTP_200_OK)
         except Exception as error:
             return Response({"error":str(error)},status=status.HTTP_400_BAD_REQUEST)
-
         
-
-
+        
 class LogoutApi(APIView):
     def post(self,request):
         tokens = request.data.get('refresh')
@@ -61,6 +68,7 @@ class LogoutApi(APIView):
             refresh = RefreshToken(tokens)
             if refresh.payload['user_id'] != request.user.id:
                 return Response({'error':'Invalid tokins'},status=status.HTTP_400_BAD_REQUEST)
+            refresh.blacklist()
             return Response({"message":"logout"},status=status.HTTP_200_OK)
         except Exception as error:
             return Response({'error':str(error)},status=status.HTTP_400_BAD_REQUEST)

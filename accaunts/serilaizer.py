@@ -17,3 +17,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         user = User.objects.create_user(username=data['username'],password=data['password'])
         return user
 
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id','username','email','first_name','last_name']
+        read_only_fields = ['id']
