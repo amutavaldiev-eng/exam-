@@ -28,7 +28,6 @@ class RegisterView(generics.CreateAPIView):
     
 
 
-
 class LoginAPIview(APIView):
     permission_classes = [AllowAny]
     def post(self, request):
@@ -46,7 +45,6 @@ class LoginAPIview(APIView):
 
         return Response({"error": "Invalid credentials"},status=status.HTTP_400_BAD_REQUEST)
     
-            
     
 class RefreshTokenAPIView(APIView):
     permission_classes = [AllowAny]
@@ -72,4 +70,5 @@ class LogoutApi(APIView):
             return Response({"message":"logout"},status=status.HTTP_200_OK)
         except Exception as error:
             return Response({'error':str(error)},status=status.HTTP_400_BAD_REQUEST)
+
 

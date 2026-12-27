@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-%%b0d6k&@p@y(n!_ymt-6jmz9^5e5v92oac$wf%44ujdm_59o=
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '157.180.29.248',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
@@ -95,7 +99,7 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 5,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
-from datetime import timedelta
+from datetime import time, timedelta
 
 
 SIMPLE_JWT = {
